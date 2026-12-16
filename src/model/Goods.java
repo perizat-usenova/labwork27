@@ -2,13 +2,12 @@ package model;
 
 import enums.GoodsType;
 import enums.Quality;
-import state.GoodsState;
 
 public class Goods {
     private GoodsType type;
     private int weight;
     private int startPrice;
-    private GoodsState state = GoodsState.of(Quality.NORMAL);
+    private Quality quality = Quality.NORMAL;
 
     public Goods(GoodsType type, int weight, int startPrice) {
         this.type = type;
@@ -28,30 +27,30 @@ public class Goods {
         return startPrice;
     }
 
-    public GoodsState getState() {
-        return state;
+    public Quality getQuality(){
+        return quality;
     }
 
-    public Quality getQuality(){
-        return state.getQuality();
+    public void setQuality(Quality quality){
+        this.quality = quality;
     }
 
     public boolean worsen(){
-        Quality before = state.getQuality();
-        state = state.worsen();
-        return before != state.getQuality();
+        Quality before = quality;
+        quality.worsen(this);
+        return before != quality;
     }
 
     public double getValue(){
-        return startPrice * state.getCoefficient();
+        return startPrice * quality.getCoefficient();
     }
 
     @Override
     public String toString() {
         return "Товары:" +
                 "тип товара: " + type.getName() +
-                ", вес:" + weight +
+                ", вес: " + weight +
                 ", начальная цена: " + startPrice +
-                ", качество товара: " + state.getQuality().getTitle();
+                ", качество товара: " +quality.getTitle();
     }
 }

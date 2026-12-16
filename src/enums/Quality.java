@@ -1,11 +1,41 @@
 package enums;
 
+import model.Goods;
+
 public enum Quality {
-    NORMAL("Нормальное", 1.2),
-    SLIGHTLY_SPOILED("Слегка испорчен", 0.95),
-    HALF_SPOILED("Испортилась половина", 0.55),
-    ALMOST_GONE("Почти весь пропал", 0.25),
-    RUINED("Испорчен в хлам", 0.1);
+    NORMAL("Нормальное", 1.2) {
+        @Override
+        public void worsen(Goods goods) {
+            goods.setQuality(SLIGHTLY_SPOILED);
+        }
+    },
+
+    SLIGHTLY_SPOILED("Слегка испорчен", 0.95) {
+        @Override
+        public void worsen(Goods goods) {
+            goods.setQuality(HALF_SPOILED);
+        }
+    },
+
+    HALF_SPOILED("Испортилась половина", 0.55) {
+        @Override
+        public void worsen(Goods goods) {
+            goods.setQuality(ALMOST_GONE);
+        }
+    },
+
+    ALMOST_GONE("Почти весь пропал", 0.25) {
+        @Override
+        public void worsen(Goods goods) {
+            goods.setQuality(RUINED);
+
+        }
+    },
+    RUINED("Испорчен в хлам", 0.1) {
+        @Override
+        public void worsen(Goods goods) {
+        }
+    };
 
     private String title;
     private double coefficient;
@@ -23,9 +53,6 @@ public enum Quality {
         return coefficient;
     }
 
-    public Quality worse(){
-        Quality[] all = values();
-        return all[Math.min(ordinal() + 1, all.length -1)];
-    }
+    public abstract void worsen(Goods goods);
 }
 
