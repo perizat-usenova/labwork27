@@ -8,7 +8,13 @@ public class Goods {
     private GoodsType type;
     private int weight;
     private int startPrice;
-    private GoodsState state = new GoodsState.of(Quality.NORMAL);
+    private GoodsState state = GoodsState.of(Quality.NORMAL);
+
+    public Goods(GoodsType type, int weight, int startPrice) {
+        this.type = type;
+        this.weight = weight;
+        this.startPrice = startPrice;
+    }
 
     public GoodsType getType() {
         return type;
