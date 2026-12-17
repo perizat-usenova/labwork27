@@ -42,7 +42,7 @@ public class GoodsRepository {
             }
 
             for (Goods item : goods) {
-                if (item.getName().equalsIgnoreCase(goodsName)) {
+                if (item.getType().getName().equalsIgnoreCase(goodsName)) {
                     return item;
                 }
             }
